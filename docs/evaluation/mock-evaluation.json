@@ -1,0 +1,60 @@
+{
+  "dataset": "D:\\github\\AI-Ticket-Triage-Dashboard\\data\\sample_tickets.csv",
+  "evaluated": 200,
+  "category_accuracy": 0.88,
+  "priority_accuracy": 0.845,
+  "average_confidence_by_predicted_category": {
+    "ACCOUNT_ACCESS": 0.7971,
+    "BILLING": 0.8403,
+    "BUG": 0.759,
+    "FEATURE_REQUEST": 0.7376,
+    "GENERAL_SUPPORT": 0.8211,
+    "INTEGRATION": 0.8138,
+    "PERFORMANCE": 0.7105
+  },
+  "category_confusion_matrix": {
+    "ACCOUNT_ACCESS": {
+      "ACCOUNT_ACCESS": 17,
+      "BILLING": 6
+    },
+    "BILLING": {
+      "BILLING": 27
+    },
+    "BUG": {
+      "BUG": 29
+    },
+    "FEATURE_REQUEST": {
+      "FEATURE_REQUEST": 29
+    },
+    "GENERAL_SUPPORT": {
+      "GENERAL_SUPPORT": 36
+    },
+    "INTEGRATION": {
+      "INTEGRATION": 19,
+      "BUG": 11
+    },
+    "PERFORMANCE": {
+      "PERFORMANCE": 19,
+      "INTEGRATION": 7
+    }
+  },
+  "priority_confusion_matrix": {
+    "HIGH": {
+      "HIGH": 25,
+      "MEDIUM": 7
+    },
+    "LOW": {
+      "LOW": 19,
+      "MEDIUM": 12
+    },
+    "MEDIUM": {
+      "MEDIUM": 114,
+      "HIGH": 6,
+      "URGENT": 1
+    },
+    "URGENT": {
+      "URGENT": 11,
+      "MEDIUM": 5
+    }
+  }
+}

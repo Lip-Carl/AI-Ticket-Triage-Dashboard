@@ -1,0 +1,79 @@
+version: "3"
+
+vars:
+  BACKEND_PORT: 8000
+  FRONTEND_PORT: 5173
+
+tasks:
+  install:
+    desc: Install backend and frontend dependencies
+    cmds:
+      - python -m pip install -r backend/requirements.txt
+      - cd frontend && npm install
+
+  backend:
+    desc: Run FastAPI backend locally
+    dir: backend
+    env:
+      AI_MODE: mock
+    cmds:
+      - python -m uvicorn app.main:app --host 0.0.0.0 --port {{.BACKEND_PORT}} --reload
+
+  frontend:
+    desc: Run Vite frontend locally
+    dir: frontend
+    cmds:
+      - npm run dev -- --host 0.0.0.0 --port {{.FRONTEND_PORT}}
+
+  seed:
+    desc: Import synthetic tickets and triage a demo batch
+    cmds:
+      - python scripts/seed_demo.py --triage-limit 100
+
+  test:
+    desc: Run backend tests
+    cmds:
+      - python -m pytest backend/tests -q
+
+  contract:
+    desc: Verify OpenAPI contract
+    cmds:
+      - python scripts/check_api_contract.py
+
+  build:
+    desc: Build frontend
+    dir: frontend
+    cmds:
+      - npm run build
+
+  e2e:
+    desc: Run Playwright E2E tests
+    dir: frontend
+    cmds:
+      - npm run e2e
+
+  audit:
+    desc: Run frontend dependency audit
+    dir: frontend
+    cmds:
+      - npm audit --audit-level=high
+
+  compose-check:
+    desc: Validate Docker Compose config
+    cmds:
+      - docker compose config --quiet
+
+  eval:
+    desc: Run mock AI evaluation
+    cmds:
+      - python scripts/evaluate_mock_classifier.py --limit 200
+
+  verify:
+    desc: Run the main local verification suite
+    cmds:
+      - task: test
+      - task: contract
+      - task: build
+      - task: audit
+      - task: compose-check
+      - task: eval
